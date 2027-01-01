@@ -43,8 +43,8 @@ export function CommentComposer({
 
 	if (!isComposing) {
 		return (
-			<div className="flex items-center justify-between border-t border-border bg-secondary px-4 py-2.5">
-				<span className="text-xs text-muted-foreground">
+			<div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-secondary px-3 py-2 sm:px-4 sm:py-2.5">
+				<span className="min-w-0 truncate text-xs text-muted-foreground">
 					Selected <span className="font-semibold text-foreground">{rangeLabel}</span> in{' '}
 					<span className="font-mono text-foreground">{filePath}</span>
 				</span>

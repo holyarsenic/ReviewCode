@@ -144,12 +144,12 @@ export function ReviewWorkspace({ workspace, expectedBugs }: ReviewWorkspaceProp
 	}
 
 	return (
-		<div className="flex h-screen flex-col gap-2 overflow-hidden bg-background p-2 text-foreground">
-			<header className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-2.5">
-				<div className="flex min-w-0 items-center gap-3">
+		<div className="flex min-h-screen flex-col gap-2 bg-background p-2 text-foreground lg:h-screen lg:overflow-hidden">
+			<header className="flex flex-wrap items-center justify-between gap-2.5 rounded-lg border border-border bg-card px-3 py-2 sm:px-4 sm:py-2.5">
+				<div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
 					<Link
 						href="/"
-						className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[#A8C5A5] px-3 py-1.5 text-xs font-semibold text-[#141414] transition-colors hover:bg-[#97B894]"
+						className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[#A8C5A5] px-2.5 py-1.5 text-xs font-semibold text-[#141414] transition-colors hover:bg-[#97B894] sm:px-3"
 					>
 						<ArrowLeft className="size-3.5" />
 						Levels
@@ -157,10 +157,10 @@ export function ReviewWorkspace({ workspace, expectedBugs }: ReviewWorkspaceProp
 					<span className="shrink-0 rounded-md border border-border bg-secondary px-2 py-0.5 text-xs font-medium lowercase text-foreground">
 						{track.slug}
 					</span>
-					<h1 className="truncate text-base font-bold text-foreground">{level.title}</h1>
+					<h1 className="truncate text-sm font-bold text-foreground sm:text-base">{level.title}</h1>
 				</div>
 
-				<div className="flex items-center gap-4">
+				<div className="flex flex-wrap items-center gap-2 sm:gap-4">
 					<Button
 						ref={contextButtonRef}
 						type="button"
@@ -170,10 +170,11 @@ export function ReviewWorkspace({ workspace, expectedBugs }: ReviewWorkspaceProp
 						className="rounded-md border border-border bg-secondary text-foreground hover:bg-muted"
 					>
 						<FileText className="size-3.5" />
-						PR Context
+						<span className="hidden sm:inline">PR Context</span>
+						<span className="sm:hidden">Context</span>
 					</Button>
-					<div className="flex items-center gap-2.5">
-						<span className="text-xs font-medium text-muted-foreground">Difficulty</span>
+					<div className="flex items-center gap-2">
+						<span className="hidden text-xs font-medium text-muted-foreground sm:inline">Difficulty</span>
 						<DifficultyMeter value={level.difficulty} />
 					</div>
 					<button
@@ -186,26 +187,26 @@ export function ReviewWorkspace({ workspace, expectedBugs }: ReviewWorkspaceProp
 						{theme === 'light' ? (
 							<>
 								<Moon className="size-3.5" />
-								<span>Dark</span>
+								<span className="hidden sm:inline">Dark</span>
 							</>
 						) : (
 							<>
 								<Sun className="size-3.5" />
-								<span>Light</span>
+								<span className="hidden sm:inline">Light</span>
 							</>
 						)}
 					</button>
 				</div>
 			</header>
 
-			<div className="rounded-lg border border-border bg-card px-4 py-2.5 text-xs leading-relaxed text-foreground">
+			<div className="review-scrollbar max-h-24 overflow-y-auto rounded-lg border border-border bg-card px-3 py-2 text-xs leading-relaxed text-foreground sm:px-4 sm:py-2.5 lg:max-h-none lg:overflow-visible">
 				{level.context}
 			</div>
 
 			<div className="flex min-h-0 flex-1 flex-col gap-2 lg:flex-row">
 				<FileTree nodes={fileTree} activeId={activeFileId} onSelect={selectFile} />
 
-				<div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-border bg-card">
+				<div className="flex min-h-[420px] min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-border bg-card lg:min-h-0">
 					<TabBar tabs={tabs} activeTabId={activeFileId} onSelectTab={selectFile} onCloseTab={closeTab} />
 					<CodeViewer
 						file={activeFile}

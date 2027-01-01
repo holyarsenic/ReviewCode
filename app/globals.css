@@ -158,3 +158,44 @@
 .review-readonly-editor .review-comment-gutter {
 	border-left: 3px solid #a8c5a5;
 }
+
+/* Custom thin solid scrollbar for review panels and PR context */
+.review-scrollbar {
+	scrollbar-width: thin;
+	scrollbar-color: #d1d5db #f3f4f6;
+}
+
+.dark .review-scrollbar {
+	scrollbar-color: #3d3d3d #1c1c1c;
+}
+
+.review-scrollbar::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+
+.review-scrollbar::-webkit-scrollbar-track {
+	background: #f3f4f6;
+}
+
+.dark .review-scrollbar::-webkit-scrollbar-track {
+	background: #1c1c1c;
+}
+
+.review-scrollbar::-webkit-scrollbar-thumb {
+	background: #d1d5db;
+	border-radius: 9999px;
+}
+
+.dark .review-scrollbar::-webkit-scrollbar-thumb {
+	background: #3d3d3d;
+	border-radius: 9999px;
+}
+
+.review-scrollbar::-webkit-scrollbar-thumb:hover {
+	background: #9ca3af;
+}
+
+.dark .review-scrollbar::-webkit-scrollbar-thumb:hover {
+	background: #a8c5a5;
+}

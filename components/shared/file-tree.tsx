@@ -18,7 +18,8 @@ export function FileTree({ nodes, activeId, onSelect, title = 'Explorer' }: File
 
 	if (collapsed) {
 		return (
-			<aside className="flex w-11 shrink-0 flex-col items-center overflow-hidden rounded-lg border border-border bg-card py-2">
+			<aside className="flex h-10 w-full shrink-0 items-center justify-between overflow-hidden rounded-lg border border-border bg-card px-3 lg:h-auto lg:w-11 lg:flex-col lg:justify-start lg:px-0 lg:py-2">
+				<span className="text-xs font-bold uppercase tracking-wider text-foreground lg:hidden">{title}</span>
 				<Button
 					variant="ghost"
 					size="icon-sm"
@@ -34,7 +35,7 @@ export function FileTree({ nodes, activeId, onSelect, title = 'Explorer' }: File
 	}
 
 	return (
-		<aside className="flex w-60 shrink-0 flex-col overflow-hidden rounded-lg border border-border bg-card">
+		<aside className="flex max-h-48 w-full shrink-0 flex-col overflow-hidden rounded-lg border border-border bg-card lg:max-h-none lg:w-60">
 			<div className="flex h-10 items-center justify-between border-b border-border bg-secondary px-3">
 				<span className="text-xs font-bold uppercase tracking-wider text-foreground">{title}</span>
 				<Button
@@ -48,7 +49,7 @@ export function FileTree({ nodes, activeId, onSelect, title = 'Explorer' }: File
 					<PanelLeftClose className="size-3.5" />
 				</Button>
 			</div>
-			<div className="flex-1 overflow-y-auto p-2.5">
+			<div className="review-scrollbar flex-1 overflow-y-auto p-2.5">
 				<TreeBranch nodes={nodes} depth={0} activeId={activeId} onSelect={onSelect} />
 			</div>
 		</aside>

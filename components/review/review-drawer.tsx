@@ -33,7 +33,7 @@ export function ReviewDrawer({
 	);
 
 	return (
-		<aside className="flex w-full shrink-0 flex-col overflow-hidden rounded-lg border border-border bg-card lg:w-96">
+		<aside className="flex max-h-[460px] w-full shrink-0 flex-col overflow-hidden rounded-lg border border-border bg-card lg:max-h-none lg:w-96">
 			<div className="flex h-10 items-center justify-between border-b border-border bg-secondary px-4">
 				<div className="flex items-center gap-2">
 					<span className="text-xs font-bold uppercase tracking-wider text-foreground">Review Comments</span>
@@ -61,7 +61,7 @@ export function ReviewDrawer({
 				)}
 			</div>
 
-			<div className="flex flex-1 flex-col gap-3 overflow-y-auto p-3.5">
+			<div className="review-scrollbar flex flex-1 flex-col gap-3 overflow-y-auto p-3.5">
 				{comments.length === 0 ? (
 					<div className="rounded-lg border border-border bg-secondary px-4 py-8 text-center">
 						<MessageSquare className="mx-auto mb-2.5 size-5 text-muted-foreground" />
