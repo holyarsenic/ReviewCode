@@ -125,7 +125,7 @@ export function ReviewWorkspace({ workspace, expectedBugs }: ReviewWorkspaceProp
 				<div className="flex items-center gap-4">
 					<div className="flex items-center gap-2.5">
 						<span className="text-xs font-medium text-muted-foreground">Difficulty</span>
-						<DifficultyMeter value={level.difficulty} showLabel />
+						<DifficultyMeter value={level.difficulty} />
 					</div>
 					<button
 						type="button"
