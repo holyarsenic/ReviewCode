@@ -1,6 +1,6 @@
 'use client';
 
-import { CheckCircle2, Send, Trash2, XCircle } from 'lucide-react';
+import { CheckCircle2, MessageSquare, Send, Trash2, XCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -33,30 +33,45 @@ export function ReviewDrawer({
 	);
 
 	return (
-		<aside className="flex w-full shrink-0 flex-col border-t border-border bg-muted/10 lg:w-96 lg:border-t-0 lg:border-l">
-			<div className="flex h-10 items-center justify-between border-b border-border px-4">
-				<span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-					Review Comments ({comments.length})
-				</span>
+		<aside className="flex w-full shrink-0 flex-col overflow-hidden rounded-lg border border-border bg-card lg:w-96">
+			<div className="flex h-10 items-center justify-between border-b border-border bg-secondary px-4">
+				<div className="flex items-center gap-2">
+					<span className="text-xs font-bold uppercase tracking-wider text-foreground">Review Comments</span>
+					<span className="rounded-md border border-border bg-card px-2 py-0.5 text-xs font-semibold text-foreground">
+						{comments.length}
+					</span>
+				</div>
 				{submissionResult && (
 					<div className="flex items-center gap-1.5">
 						{submissionResult.durationMs !== null && (
-							<Badge variant="outline">Time: {formatDuration(submissionResult.durationMs)}</Badge>
+							<Badge variant="outline" className="border-border bg-card text-foreground">
+								Time: {formatDuration(submissionResult.durationMs)}
+							</Badge>
 						)}
-						<Badge variant={submissionResult.score === 100 ? 'default' : 'secondary'}>
+						<Badge
+							className={
+								submissionResult.score === 100
+									? 'bg-[#A8C5A5] font-semibold text-[#141414]'
+									: 'border border-border bg-card font-semibold text-foreground'
+							}
+						>
 							Score: {submissionResult.score}%
 						</Badge>
 					</div>
 				)}
 			</div>
 
-			<div className="flex flex-1 flex-col gap-3 overflow-y-auto p-4">
+			<div className="flex flex-1 flex-col gap-3 overflow-y-auto p-3.5">
 				{comments.length === 0 ? (
-					<div className="rounded-lg border border-dashed border-border p-4 text-center text-xs text-muted-foreground">
-						Click or drag across lines in the code viewer to attach a review comment.
+					<div className="rounded-lg border border-border bg-secondary px-4 py-8 text-center">
+						<MessageSquare className="mx-auto mb-2.5 size-5 text-muted-foreground" />
+						<p className="text-xs font-semibold text-foreground">No review comments yet</p>
+						<p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+							Hover a line or drag across lines in the code viewer to attach a comment.
+						</p>
 					</div>
 				) : (
-					<ul className="flex flex-col gap-2">
+					<ul className="flex flex-col gap-2.5">
 						{comments.map((comment) => {
 							const filePath = filePathById.get(comment.fileId) ?? 'unknown';
 							const lineLabel = formatLineRange(comment);
@@ -84,18 +99,23 @@ export function ReviewDrawer({
 												});
 											}
 										}}
-										className="group cursor-pointer rounded-lg border border-border bg-card p-3 text-left transition-colors hover:border-foreground/30"
+										className="group cursor-pointer rounded-lg border border-border bg-secondary p-3.5 text-left transition-colors hover:border-[#A8C5A5]"
 									>
-										<div className="mb-1.5 flex items-center justify-between gap-2">
+										<div className="mb-2 flex items-center justify-between gap-2">
 											<div className="flex items-center gap-1.5">
-												<Badge variant="outline" className="text-[11px]">
+												<Badge
+													variant="outline"
+													className="border-border bg-card text-[11px] font-medium text-foreground"
+												>
 													{filePath}:{lineLabel}
 												</Badge>
 												{submissionResult &&
 													(isHit ? (
-														<CheckCircle2 className="size-3.5 text-emerald-500" />
+														<span className="inline-flex size-4 items-center justify-center rounded-full bg-[#A8C5A5] text-[#141414]">
+															<CheckCircle2 className="size-3" />
+														</span>
 													) : (
-														<XCircle className="size-3.5 text-muted-foreground" />
+														<XCircle className="size-3.5 text-[#EF7777]" />
 													))}
 											</div>
 											{!submissionResult && (
@@ -106,7 +126,7 @@ export function ReviewDrawer({
 														onDeleteComment(comment.id);
 													}}
 													aria-label="Delete comment"
-													className="rounded p-1 text-muted-foreground opacity-60 transition-opacity hover:bg-muted hover:text-destructive group-hover:opacity-100"
+													className="rounded p-1 text-muted-foreground transition-colors hover:bg-card hover:text-[#EF7777]"
 												>
 													<Trash2 className="size-3.5" />
 												</button>
@@ -121,9 +141,9 @@ export function ReviewDrawer({
 				)}
 
 				{submissionResult && (
-					<Card size="sm" className="mt-2">
+					<Card size="sm" className="mt-1 rounded-lg border border-border bg-secondary shadow-none">
 						<CardHeader>
-							<CardTitle className="text-xs font-semibold">
+							<CardTitle className="text-xs font-bold text-foreground">
 								Ground-Truth Findings ({submissionResult.foundCount}/{submissionResult.totalBugs} found)
 							</CardTitle>
 						</CardHeader>
@@ -143,13 +163,19 @@ export function ReviewDrawer({
 												endLine: bug.endLine,
 											})
 										}
-										className="flex flex-col gap-1 rounded-md border border-border bg-background p-2.5 text-left transition-colors hover:border-foreground/30"
+										className="flex flex-col gap-1.5 rounded-lg border border-border bg-card p-3 text-left transition-colors hover:border-[#A8C5A5]"
 									>
 										<div className="flex items-center justify-between gap-2">
-											<span className="text-[11px] font-semibold">
+											<span className="text-[11px] font-semibold text-foreground">
 												{filePath}:{lineLabel}
 											</span>
-											<Badge variant={found ? 'default' : 'destructive'} className="text-[10px]">
+											<Badge
+												className={
+													found
+														? 'bg-[#A8C5A5] text-[10px] font-semibold text-[#141414]'
+														: 'bg-[#EF7777] text-[10px] font-semibold text-[#141414]'
+												}
+											>
 												{found ? 'Caught' : 'Missed'} · {bug.bugCategory}
 											</Badge>
 										</div>
@@ -164,13 +190,21 @@ export function ReviewDrawer({
 				)}
 			</div>
 
-			<div className="flex items-center gap-2 border-t border-border bg-card p-3">
+			<div className="flex items-center gap-2 border-t border-border bg-secondary p-3">
 				{submissionResult ? (
-					<Button variant="outline" className="w-full" onClick={onResetReview}>
+					<Button
+						variant="outline"
+						className="h-9 w-full rounded-lg border border-border bg-card font-semibold text-foreground hover:bg-muted"
+						onClick={onResetReview}
+					>
 						Reattempt
 					</Button>
 				) : (
-					<Button className="w-full" disabled={comments.length === 0} onClick={onSubmitReview}>
+					<Button
+						className="h-9 w-full rounded-lg bg-[#A8C5A5] font-semibold text-[#141414] hover:bg-[#97B894] disabled:border disabled:border-border disabled:bg-card disabled:text-muted-foreground disabled:opacity-100"
+						disabled={comments.length === 0}
+						onClick={onSubmitReview}
+					>
 						<Send className="size-3.5" />
 						Submit Review
 					</Button>

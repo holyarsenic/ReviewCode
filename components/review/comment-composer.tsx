@@ -11,12 +11,19 @@ import type { FileLineRange } from '@/types';
 interface CommentComposerProps {
 	filePath: string;
 	selectedRange: FileLineRange;
+	initialOpen?: boolean;
 	onSubmit: (range: FileLineRange, body: string) => void;
 	onClearSelection?: () => void;
 }
 
-export function CommentComposer({ filePath, selectedRange, onSubmit, onClearSelection }: CommentComposerProps) {
-	const [isComposing, setIsComposing] = useState(false);
+export function CommentComposer({
+	filePath,
+	selectedRange,
+	initialOpen = false,
+	onSubmit,
+	onClearSelection,
+}: CommentComposerProps) {
+	const [isComposing, setIsComposing] = useState(initialOpen);
 	const [draftBody, setDraftBody] = useState('');
 
 	const rangeLabel = formatLineRange(selectedRange);
@@ -36,13 +43,14 @@ export function CommentComposer({ filePath, selectedRange, onSubmit, onClearSele
 
 	if (!isComposing) {
 		return (
-			<div className="flex items-center justify-between border-t border-border bg-card px-4 py-2">
+			<div className="flex items-center justify-between border-t border-border bg-secondary px-4 py-2.5">
 				<span className="text-xs text-muted-foreground">
 					Selected <span className="font-semibold text-foreground">{rangeLabel}</span> in{' '}
 					<span className="font-mono text-foreground">{filePath}</span>
 				</span>
 				<Button
 					size="sm"
+					className="rounded-md bg-[#A8C5A5] font-semibold text-[#141414] hover:bg-[#97B894]"
 					onClick={() => {
 						setDraftBody('');
 						setIsComposing(true);
@@ -56,13 +64,19 @@ export function CommentComposer({ filePath, selectedRange, onSubmit, onClearSele
 	}
 
 	return (
-		<div className="border-t border-border bg-background p-3">
-			<Card size="sm">
+		<div className="border-t border-border bg-secondary p-3">
+			<Card size="sm" className="rounded-lg border border-border bg-card shadow-none">
 				<CardHeader className="flex flex-row items-center justify-between pb-1">
-					<CardTitle className="text-xs font-medium">
+					<CardTitle className="text-xs font-semibold text-foreground">
 						Add review comment on {filePath} ({rangeLabel})
 					</CardTitle>
-					<Button variant="ghost" size="icon-xs" onClick={handleClose} aria-label="Cancel comment">
+					<Button
+						variant="ghost"
+						size="icon-xs"
+						onClick={handleClose}
+						aria-label="Cancel comment"
+						className="text-muted-foreground hover:bg-secondary hover:text-foreground"
+					>
 						<X className="size-3.5" />
 					</Button>
 				</CardHeader>
@@ -73,13 +87,24 @@ export function CommentComposer({ filePath, selectedRange, onSubmit, onClearSele
 						placeholder="Describe the bug, security issue, or edge case..."
 						rows={3}
 						autoFocus
+						className="rounded-md border-border bg-background text-xs text-foreground placeholder:text-muted-foreground"
 					/>
 				</CardContent>
 				<CardFooter className="justify-end gap-2 pb-3">
-					<Button variant="outline" size="sm" onClick={handleClose}>
+					<Button
+						variant="outline"
+						size="sm"
+						onClick={handleClose}
+						className="rounded-md border border-border bg-secondary text-foreground hover:bg-muted"
+					>
 						Cancel
 					</Button>
-					<Button size="sm" disabled={!draftBody.trim()} onClick={handleSave}>
+					<Button
+						size="sm"
+						disabled={!draftBody.trim()}
+						onClick={handleSave}
+						className="rounded-md bg-[#A8C5A5] font-semibold text-[#141414] hover:bg-[#97B894] disabled:border disabled:border-border disabled:bg-secondary disabled:text-muted-foreground disabled:opacity-100"
+					>
 						Save Comment
 					</Button>
 				</CardFooter>
