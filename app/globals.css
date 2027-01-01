@@ -1,10 +1,75 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+	--background: #f3f4f6;
+	--foreground: #141414;
+	--card: #ffffff;
+	--card-foreground: #141414;
+	--popover: #ffffff;
+	--popover-foreground: #141414;
+	--primary: #a8c5a5;
+	--primary-foreground: #141414;
+	--secondary: #eaecef;
+	--secondary-foreground: #141414;
+	--muted: #eaecef;
+	--muted-foreground: #52525b;
+	--accent: #a8c5a5;
+	--accent-foreground: #141414;
+	--destructive: #ef7777;
+	--destructive-foreground: #141414;
+	--border: #d1d5db;
+	--input: #d1d5db;
+	--ring: #a8c5a5;
+}
+
+.dark {
+	--background: #141414;
+	--foreground: #f5f5f5;
+	--card: #1c1c1c;
+	--card-foreground: #f5f5f5;
+	--popover: #1c1c1c;
+	--popover-foreground: #f5f5f5;
+	--primary: #a8c5a5;
+	--primary-foreground: #141414;
+	--secondary: #262626;
+	--secondary-foreground: #f5f5f5;
+	--muted: #262626;
+	--muted-foreground: #b0b0b0;
+	--accent: #a8c5a5;
+	--accent-foreground: #141414;
+	--destructive: #ef7777;
+	--destructive-foreground: #141414;
+	--border: #3d3d3d;
+	--input: #3d3d3d;
+	--ring: #a8c5a5;
+}
 
 @theme inline {
 	--font-sans: var(--font-jetbrains-nerd-mono), ui-monospace, SFMono-Regular, monospace;
 	--font-mono: var(--font-jetbrains-nerd-mono), ui-monospace, SFMono-Regular, monospace;
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
 }
 
 /* Hide blinking text-insertion cursor in strictly read-only Monaco review panes */
@@ -12,11 +77,24 @@
 	display: none !important;
 }
 
-/* Highlight lines that already have attached review comments */
+/* Solid selection background for selected code lines */
+.review-readonly-editor .monaco-editor .selected-text {
+	background-color: #dce9db !important;
+}
+
+.dark .review-readonly-editor .monaco-editor .selected-text {
+	background-color: #2b382c !important;
+}
+
+/* Highlight lines that already have attached review comments (solid, no transparency) */
 .review-readonly-editor .review-comment-line {
-	background-color: rgba(245, 158, 11, 0.14);
+	background-color: #f0f5ef;
+}
+
+.dark .review-readonly-editor .review-comment-line {
+	background-color: #232a24;
 }
 
 .review-readonly-editor .review-comment-gutter {
-	border-left: 3px solid rgb(245, 158, 11);
+	border-left: 3px solid #a8c5a5;
 }
